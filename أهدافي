@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>خطتي الشخصية</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .header {
+      background: #4a6fa5;
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .nav-link {
+      border-radius: 10px;
+      margin: 0 5px;
+      font-weight: 500;
+    }
+    .nav-link.active {
+      background-color: #3a5a8c !important;
+      color: white !important;
+    }
+    .section {
+      display: none;
+    }
+    .section.active {
+      display: block;
+    }
+    .card {
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    .progress {
+      height: 25px;
+    }
+    .btn-primary {
+      background-color: #4a6fa5;
+    }
+    .calendar-day {
+      text-align: center;
+      padding: 15px;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      background-color: #fff;
+      margin-bottom: 10px;
+      min-height: 100px;
+    }
+    .log-item {
+      padding: 10px;
+      border-bottom: 1px dashed #dee2e6;
+    }
+    .log-item:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container py-4">
+  <!-- العنوان -->
+  <div class="header">
+    <h1><i class="fas fa-star"></i> خطتي الشخصية</h1>
+    <p>تابع تقدمك في حفظ القرآن، القراءة، الوزن، والروتين</p>
+  </div>
+
+  <!-- التبويبات -->
+  <ul class="nav nav-tabs mb-4">
+    <li class="nav-item"><a class="nav-link active" data-page="home">الرئيسية</a></li>
+    <li class="nav-item"><a class="nav-link" data-page="daily">تسجيل اليوم</a></li>
+    <li class="nav-item"><a class="nav-link" data-page="weekly">التقويم الأسبوعي</a></li>
+    <li class="nav-item"><a class="nav-link" data-page="stats">إحصائيات الشهر</a></li>
+  </ul>
+
+  <!-- الصفحة 1: الرئيسية - تعريف + النسب -->
+  <div id="home" class="section active">
+    <div class="row text-center mb-4">
+      <div class="col-md-3">
+        <div class="card">
+          <div class="card-body">
+            <h5>الإنجاز اليومي</h5>
+            <h2 id="dailyProgress">0%</h2>
+            <div class="progress">
+              <div class="progress-bar bg-success" id="dailyBar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card">
+          <div class="card-body">
+            <h5>الإنجاز الأسبوعي</h5>
+            <h2 id="weeklyProgress">0%</h2>
+            <div class="progress">
+              <div class="progress-bar bg-info" id="weeklyBar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card">
+          <div class="card-body">
+            <h5>الإنجاز الشهري</h5>
+            <h2 id="monthlyProgress">0%</h2>
+            <div class="progress">
+              <div class="progress-bar bg-warning" id="monthlyBar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card">
+          <div class="card-body">
+            <h5>الهدف الرئيسي</h5>
+            <h6 id="mainGoal">خسارة 18 كجم بحلول 4 ديسمبر</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- نبذة عن الأهداف -->
+    <div class="card">
+      <div class="card-header bg-dark text-white">
+        <h5>🎯 أهدافي لهذا العام</h5>
+      </div>
+      <div class="card-body">
+        <ul class="list-group">
+          <li class="list-group-item"><strong>📖 حفظ القرآن</strong>: 7 أجزاء متبقية (من سورة النبأ إلى المؤمنون)</li>
+          <li class="list-group-item"><strong>📘 القراءة</strong>: 12 كتابًا (كتاب كل شهر)</li>
+          <li class="list-group-item"><strong>⚖️ الوزن</strong>: خسارة 18 كجم خلال 15 أسبوعًا</li>
+          <li class="list-group-item"><strong>🔁 الروتين</strong>: بناء عادة يومية منتظمة</li>
+          <li class="list-group-item"><strong>🧠 التعلم</strong>: 30 دقيقة يوميًا في مهارة جديدة</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- الصفحة 2: تسجيل التقدم اليومي -->
+  <div id="daily" class="section">
+    <div class="card">
+      <div class="card-header bg-primary text-white">
+        <h5>📝 تسجيل التقدم ليوم <span id="today">الجمعة 27 سبتمبر</span></h5>
+      </div>
+      <div class="card-body">
+        <form id="dailyForm">
+          <div class="mb-3">
+            <label class="form-label">📖 الحفظ (مثلاً: النبأ - آية 1-5)</label>
+            <input type="text" class="form-control" id="quran" placeholder="أدخل ما حفظته اليوم">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">📘 عدد صفحات القراءة</label>
+            <input type="number" class="form-control" id="reading" placeholder="مثلاً: 10">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">⚖️ الوزن (كجم)</label>
+            <input type="number" step="0.1" class="form-control" id="weight" placeholder="مثلاً: 85.5">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">🔁 الروتين تم بنجاح؟</label>
+            <select class="form-control" id="routine">
+              <option value="0">لم أنجح</option>
+              <option value="1">تم جزئيًا</option>
+              <option value="2">تم بنجاح</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">🧠 دقائق التعلم</label>
+            <input type="number" class="form-control" id="learning" placeholder="مثلاً: 30">
+          </div>
+          <button type="submit" class="btn btn-primary w-100">
+            <i class="fas fa-save"></i> حفظ التقدم
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- الصفحة 3: التقويم الأسبوعي -->
+  <div id="weekly" class="section">
+    <div class="card">
+      <div class="card-header bg-success text-white">
+        <h5><i class="fas fa-calendar-week"></i> التقويم الأسبوعي</h5>
+      </div>
+      <div class="card-body">
+        <div class="text-center mb-3">
+          <strong id="weekLabel">الأسبوع الحالي</strong>
+        </div>
+        <div class="row" id="weeklyCalendar">
+          <!-- سيتم ملؤها بالجافا سكريبت -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- الصفحة 4: إحصائيات الشهر -->
+  <div id="stats" class="section">
+    <div class="card">
+      <div class="card-header bg-info text-white">
+        <h5><i class="fas fa-chart-line"></i> إحصائيات الشهر</h5>
+      </div>
+      <div class="card-body">
+        <ul class="list-group">
+          <li class="list-group-item">أيام التسجيل: <strong id="daysRecorded">0</strong></li>
+          <li class="list-group-item">متوسط الحفظ يوميًا: <strong id="avgQuran">0</strong> سطر</li>
+          <li class="list-group-item">إجمالي صفحات قرأتها: <strong id="totalReading">0</strong></li>
+          <li class="list-group-item">متوسط التعلم: <strong id="avgLearning">0</strong> دقيقة/يوم</li>
+          <li class="list-group-item">الوزن الحالي: <strong id="currentWeight">-</strong> كجم</li>
+          <li class="list-group-item">الوزن المفقود هذا الشهر: <strong id="lostWeight">-</strong> كجم</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // البيانات
+  let db = JSON.parse(localStorage.getItem("myGoals")) || { entries: {} };
+
+  // التاريخ
+  const today = new Date();
+  const todayStr = today.toLocaleDateString('ar-SA');
+  const currentMonth = today.toLocaleDateString('ar-SA', { month: 'long', year: 'numeric' });
+
+  // عرض التاريخ
+  document.getElementById("today").textContent = today.toLocaleDateString('ar-SA', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+
+  // التبويبات
+  document.querySelectorAll("[data-page]").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-link").forEach(t => t.classList.remove("active"));
+      const page = tab.getAttribute("data-page");
+      document.getElementById(page).classList.add("active");
+      tab.classList.add("active");
+    });
+  });
+
+  // رقم الأسبوع
+  function getWeekNumber(date) {
+    const d = new Date(date);
+    d.setHours(0,0,0,0);
+    d.setDate(d.getDate() + 4 - (d.getDay() || 7));
+    const yearStart = new Date(d.getFullYear(), 0, 1);
+    const weekNo = Math.ceil(((d - yearStart) / 86400000) + 1) / 7;
+    return Math.ceil(weekNo);
+  }
+
+  const currentWeek = getWeekNumber(today);
+
+  // ملء التقويم الأسبوعي
+  function fillWeeklyCalendar() {
+    const days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    const container = document.getElementById("weeklyCalendar");
+    container.innerHTML = "";
+    document.getElementById("weekLabel").textContent = `الأسبوع: ${currentWeek}`;
+
+    for (let i = 0; i < 7; i++) {
+      const d = new Date();
+      d.setDate(today.getDate() - today.getDay() + i);
+      const dateStr = d.toLocaleDateString('ar-SA');
+      const entry = db.entries[dateStr] || {};
+
+      const dayDiv = document.createElement("div");
+      dayDiv.className = "col-md-6 col-lg-4";
+      dayDiv.innerHTML = `
+        <div class="calendar-day ${entry.quran ? 'bg-success text-white' : 'bg-light'}">
+          <strong>${days[i]}</strong> (${d.getDate()})
+          <hr>
+          <small>📖: ${entry.quran || 'لم يُسجل'}</small><br>
+          <small>📘: ${entry.reading || 0} ص</small><br>
+          <small>⚖️: ${entry.weight || '?'} كجم</small>
+        </div>
+      `;
+      container.appendChild(dayDiv);
+    }
+  }
+
+  // تحديث النسب
+  function updateProgress() {
+    const entries = Object.keys(db.entries);
+    const thisMonth = entries.filter(d => d.includes(currentMonth));
+    const thisWeek = entries.filter(d => getWeekNumber(new Date(d.split('/').reverse().join('/'))) === currentWeek);
+
+    const dailyDone = db.entries[todayStr] ? 100 : 0;
+    document.getElementById("dailyProgress").textContent = dailyDone + "%";
+    document.getElementById("dailyBar").style.width = dailyDone + "%";
+
+    const weeklyDone = Math.min(100, (thisWeek.length / 7) * 100);
+    document.getElementById("weeklyProgress").textContent = Math.round(weeklyDone) + "%";
+    document.getElementById("weeklyBar").style.width = weeklyDone + "%";
+
+    const monthlyDone = Math.min(100, (thisMonth.length / 30) * 100);
+    document.getElementById("monthlyProgress").textContent = Math.round(monthlyDone) + "%";
+    document.getElementById("monthlyBar").style.width = monthlyDone + "%";
+
+    // الإحصائيات
+    document.getElementById("daysRecorded").textContent = thisMonth.length;
+
+    let totalQuran = 0, totalReading = 0, totalLearning = 0, weights = [];
+    thisMonth.forEach(d => {
+      const v = db.entries[d];
+      totalReading += parseInt(v.reading) || 0;
+      totalLearning += parseInt(v.learning) || 0;
+      if (v.weight) weights.push(parseFloat(v.weight));
+    });
+
+    document.getElementById("avgQuran").textContent = thisMonth.length || 0;
+    document.getElementById("totalReading").textContent = totalReading;
+    document.getElementById("avgLearning").textContent = (totalLearning / (thisMonth.length || 1)).toFixed(1);
+    document.getElementById("currentWeight").textContent = weights.length ? weights[weights.length-1] + " كجم" : "-";
+    document.getElementById("lostWeight").textContent = weights.length ? (weights[0] - weights[weights.length-1]).toFixed(1) + " كجم" : "-";
+  }
+
+  // حفظ التقدم
+  document.getElementById("dailyForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    db.entries[todayStr] = {
+      quran: document.getElementById("quran").value,
+      reading: document.getElementById("reading").value,
+      weight: document.getElementById("weight").value,
+      routine: document.getElementById("routine").value,
+      learning: document.getElementById("learning").value
+    };
+    localStorage.setItem("myGoals", JSON.stringify(db));
+    alert("تم حفظ التقدم بنجاح! 🎉");
+    updateAll();
+  });
+
+  // تحديث الكل
+  function updateAll() {
+    updateProgress();
+    fillWeeklyCalendar();
+  }
+
+  // عند التحميل
+  updateAll();
+</script>
+
+</body>
+</html>
